@@ -39,6 +39,64 @@ certbot --nginx -d trc-galactica.za-vod.ru
 
 ---
 
+## SSH-ключ автодеплоя
+
+Workflow `.github/workflows/deploy.yml` запускается после push в `main` и подключается к московскому FirstVDS по SSH. Параметры подключения хранятся в repository secrets GitHub.
+
+| Secret | Назначение |
+| --- | --- |
+| `SSH_HOST` | `185.43.7.217` |
+| `SSH_PORT` | `22` |
+| `SSH_USER` | `root` |
+| `SSH_PRIVATE_KEY` | Приватная часть отдельного Ed25519-ключа автодеплоя ТРЦ |
+
+Публичная часть ключа добавлена в `/root/.ssh/authorized_keys` с ограничениями OpenSSH.
+
+```text
+restrict,command="/root/.ssh/trc-galactica-deploy.sh" ssh-ed25519 <публичная-часть-ключа> ai-mall-search-deploy-20261202
+```
+
+`restrict` отключает проброс портов, агента и X11, выделение PTY и выполнение пользовательского `~/.ssh/rc`. Опция `command` принудительно запускает серверный скрипт при подключении с этим ключом. Скрипт выполняет фиксированный набор команд от `root`; содержимое присланной SSH-команды доступно как `SSH_ORIGINAL_COMMAND`, а скрипт его игнорирует.
+
+Скрипт `/root/.ssh/trc-galactica-deploy.sh` принадлежит `root:root` и имеет права `700`.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+cd /var/www/trc-galactica.za-vod.ru
+git pull --ff-only origin main
+docker compose up -d --build
+docker compose ps app
+```
+
+Таким образом, команды фактического деплоя задаются серверным скриптом. При изменении процесса выкладки нужно согласованно обновить скрипт и workflow.
+
+### Замена SSH_PRIVATE_KEY
+
+1. Создайте новую пару Ed25519-ключей в локальном PowerShell. Используйте отдельное имя файла, например с датой замены. Введите пустую passphrase для автоматического запуска GitHub Actions.
+
+   ```powershell
+   ssh-keygen -t ed25519 -C "ai-mall-search-deploy-YYYYMMDD" -f "$env:USERPROFILE\.ssh\ai_mall_search_deploy_YYYYMMDD"
+   ```
+
+2. Через административный SSH-доступ добавьте новую публичную часть из файла `.pub` в `/root/.ssh/authorized_keys`. Предварительно сохраните резервную копию файла. Добавляйте строку с теми же `restrict,command="/root/.ssh/trc-galactica-deploy.sh"`. Сохраните старую строку ключа до успешной проверки нового деплоя.
+
+3. В репозитории GitHub откройте **Settings → Secrets and variables → Actions → Repository secrets → SSH_PRIVATE_KEY → Edit**. Вставьте полное содержимое нового приватного ключа, включая строки `BEGIN OPENSSH PRIVATE KEY` и `END OPENSSH PRIVATE KEY`, и сохраните.
+
+   Через GitHub CLI из PowerShell можно передать файл напрямую, сохранив переводы строк ключа. Подставьте имя созданного файла.
+
+   ```powershell
+   cmd /c 'gh secret set SSH_PRIVATE_KEY --repo cossackgh/ai-mall-search < "%USERPROFILE%\.ssh\ai_mall_search_deploy_YYYYMMDD"'
+   ```
+
+4. В GitHub Actions выберите нужный запуск **Deploy to server** и нажмите **Re-run failed jobs**. Для ранее успешного запуска используйте **Re-run all jobs**. Дождитесь статуса `success`, проверьте коммит на сервере, `docker compose ps app` и ответ ассистента на сайте. Проверка новым ключом через `ssh` также запускает деплой, поскольку для него задана принудительная команда.
+
+5. После успешной проверки удалите из `/root/.ssh/authorized_keys` только строку предыдущего ключа ТРЦ, сверив её публичную часть или отпечаток. Остальные строки сохраняются.
+
+Приватный ключ хранится в локальном файле и GitHub secret. В репозитории используются только инструкции и шаблоны. [Настройки secrets репозитория](https://github.com/cossackgh/ai-mall-search/settings/secrets/actions)
+
+---
+
 ## Пересборка после изменений в коде
 
 ```bash
