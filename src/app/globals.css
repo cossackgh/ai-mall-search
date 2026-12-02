@@ -14,6 +14,287 @@ html {
   scroll-behavior: smooth;
 }
 
+.holiday-hero {
+  padding: 10rem 0 7rem;
+  background: radial-gradient(ellipse at 50% 70%, #7044ac 0%, #382058 48%, #160e2b 100%);
+}
+
+.holiday-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-lights {
+  position: absolute;
+  top: 5.5rem;
+  left: -5%;
+  width: 110%;
+  height: 3rem;
+  border-bottom: 1px solid #e6cd8959;
+  border-radius: 0 0 50% 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  transform: rotate(-3deg);
+}
+
+.holiday-lights i {
+  width: 7px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffe3a2;
+  box-shadow: 0 0 13px 4px #f7c96d66;
+}
+
+.holiday-lights i:nth-child(3n) {
+  background: #dcbdff;
+  box-shadow: 0 0 13px 4px #bd86ff66;
+}
+.holiday-lights i:nth-child(even) {
+  transform: translateY(8px);
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: -100px 0;
+  opacity: .55;
+  background-image: radial-gradient(2px 2px at 30px 35px, #fff 80%, transparent), radial-gradient(1px 1px at 140px 100px, #fff 80%, transparent), radial-gradient(2px 2px at 220px 170px, #ffe6b5 80%, transparent);
+  background-size: 290px 240px;
+  animation: holiday-snowfall 22s linear infinite;
+}
+
+.holiday-ornament {
+  position: absolute;
+  width: clamp(70px, 12vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffe6b569;
+  box-shadow: inset -20px -20px 35px #160e2b66, 0 25px 55px #160e2b55;
+}
+
+.holiday-ornament::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 40vh;
+  bottom: 100%;
+  left: 50%;
+  background: #ecd3a480;
+}
+
+.holiday-ornament-left {
+  left: 6%;
+  top: 28%;
+  background: radial-gradient(circle at 30% 25%, #f8e6ad, #b58b42 55%, #755026);
+  transform: rotate(-12deg);
+}
+
+.holiday-ornament-right {
+  right: 6%;
+  top: 48%;
+  background: radial-gradient(circle at 30% 25%, #e1ccff, #8e5fba 55%, #4e286d);
+}
+
+.holiday-eyebrow {
+  color: #e8ca8b;
+  font-size: .875rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.holiday-gifts-link {
+  display: inline-block;
+  color: #f7dda4;
+  margin-top: 1.75rem;
+  text-underline-offset: 6px;
+  text-decoration: underline;
+}
+
+.holiday-gifts {
+  background: #f8f5fc;
+  padding: 5rem 0;
+}
+.holiday-gifts-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+.holiday-gifts-heading .holiday-eyebrow {
+  color: #795526;
+}
+.holiday-gifts-heading h2 {
+  color: #27163d;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.holiday-gifts-heading > p {
+  color: #675e74;
+  line-height: 1.7;
+}
+.holiday-gift-card {
+  --gift-color: #9c78c6;
+  --gift-ribbon: #f5dc9a;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid #e8e0ef;
+  background: white;
+}
+.holiday-gift-gold {
+  --gift-color: #d5b066;
+  --gift-ribbon: #f6e8cd;
+}
+.holiday-gift-rose {
+  --gift-color: #b8617d;
+  --gift-ribbon: #f5d6a2;
+}
+.holiday-gift-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #ffffffa6, transparent 70%), #eee5f7;
+}
+.holiday-gift-gold .holiday-gift-art {
+  background-color: #f3ead7;
+}
+.holiday-gift-rose .holiday-gift-art {
+  background-color: #f4e3e7;
+}
+.holiday-gift-art > span {
+  position: absolute;
+  color: #a57c36;
+  font-size: 1.75rem;
+  top: 22%;
+  left: 22%;
+}
+.holiday-gift-art > span:last-child {
+  top: 62%;
+  left: 76%;
+  font-size: 1.25rem;
+}
+.holiday-gift-box {
+  position: relative;
+  width: 104px;
+  height: 90px;
+  margin-top: 20px;
+  border-radius: 3px 3px 9px 9px;
+  background: linear-gradient(110deg, #ffffff26, #00000014), var(--gift-color);
+  box-shadow: 8px 18px 22px #32203b20;
+  transform: rotate(-8deg);
+}
+.holiday-gift-box::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  width: 116px;
+  height: 22px;
+  background: var(--gift-color);
+  border-radius: 4px;
+  box-shadow: 0 4px 5px #00000015;
+}
+.holiday-gift-box::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: 0;
+  width: 20px;
+  left: 42px;
+  background: var(--gift-ribbon);
+}
+.holiday-gift-box i, .holiday-gift-box b {
+  position: absolute;
+  width: 37px;
+  height: 25px;
+  border: 7px solid var(--gift-ribbon);
+  bottom: calc(100% + 6px);
+  border-radius: 70% 70% 0 70%;
+  left: 17px;
+  transform: rotate(12deg);
+}
+.holiday-gift-box b {
+  left: 51px;
+  transform: scaleX(-1) rotate(12deg);
+}
+.holiday-gift-content {
+  padding: 1.5rem;
+}
+.holiday-gift-content h3 {
+  color: #27163d;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: .65rem;
+}
+.holiday-gift-content p {
+  color: #675e74;
+  line-height: 1.6;
+}
+.holiday-gift-content .holiday-gift-shops {
+  color: #795526;
+  font-size: .875rem;
+  margin-top: 1rem;
+}
+.holiday-gift-content button {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: .8rem 1rem;
+  border-radius: 999px;
+  background: #f1eafa;
+  color: #58288c;
+  font-weight: 600;
+  transition: background .2s;
+}
+.holiday-gift-content button:hover {
+  background: #e5d8f6;
+}
+.holiday-gift-content button:focus-visible, .holiday-gifts-link:focus-visible {
+  outline: 3px solid #c99744;
+  outline-offset: 4px;
+}
+.holiday-gifts-note {
+  color: #675e74;
+  font-size: .875rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes holiday-snowfall { to { transform: translateY(240px); } }
+
+@media (max-width: 767px) {
+  .holiday-hero {
+    padding-top: 10rem;
+  }
+  .holiday-ornament-left {
+    left: -35px;
+    top: 24%;
+  }
+  .holiday-ornament-right {
+    right: -30px;
+    top: 65%;
+  }
+  .holiday-gifts-heading {
+    display: block;
+  }
+  .holiday-gifts-heading > p {
+    margin-top: 1rem;
+  }
+  .holiday-gifts {
+    padding: 3rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-hero *, .holiday-hero ~ .holiday-gifts * {
+    animation: none !important;
+  }
+}
+
 @layer utilities {
   .gradient-primary {
     background: linear-gradient(135deg, #1a1033 0%, #6c3bf5 60%, #2d1b69 100%);
