@@ -12,7 +12,7 @@
 git clone git@github.com:cossackgh/ai-mall-search.git /var/www/trc-galactica.za-vod.ru
 cd /var/www/trc-galactica.za-vod.ru
 
-# Создать .env.local (взять у владельца)
+# Создать .env.local по образцу .env.example и указать ключ Ollama Cloud
 nano .env.local
 
 # Запустить приложение
@@ -49,18 +49,25 @@ docker compose up -d --build
 
 ---
 
-## Обновить API-ключ (истекает периодически)
+## Замена API-ключа Ollama Cloud
 
-1. Получить новый токен у провайдера Ollama
-2. Обновить на сервере:
+Получите новый ключ в аккаунте Ollama Cloud. [Настройки API-ключей](https://ollama.com/settings/keys)
+
+Обновите `OLLAMA_API_KEY` в серверном `.env.local`.
+
 ```bash
-nano /var/www/trc-galactica.za-vod.ru/.env.local
-# Изменить OLLAMA_API_KEY, сохранить: Ctrl+O → Enter → Ctrl+X
+cd /var/www/trc-galactica.za-vod.ru
+nano .env.local
 ```
-3. Перезапустить контейнер:
+
+После сохранения **пересоздайте контейнер `app`** из существующего образа. Compose передаёт значения из `.env.local` при создании контейнера. Команда `docker compose restart` сохраняет старое окружение.
+
 ```bash
-cd /var/www/trc-galactica.za-vod.ru && docker compose restart
+docker compose up -d --no-deps --force-recreate --no-build app
+docker compose ps app
 ```
+
+Проверьте, что ассистент на сайте отвечает на вопрос о стоимости парковки.
 
 ---
 
@@ -81,10 +88,12 @@ ss -tlnp | grep 3044
 
 ## Структура .env.local на сервере
 
-```
-OLLAMA_BASE_URL=https://ai-ollama.grandfs-develop.ru/api
-OLLAMA_MODEL=deepseek-v3.1:671b-cloud
-OLLAMA_API_KEY=<токен>
+Контейнер сайта на московском FirstVDS обращается напрямую к Ollama Cloud. Приложение добавляет `/v1/chat/completions` к базовому адресу.
+
+```dotenv
+OLLAMA_BASE_URL=https://ollama.com
+OLLAMA_MODEL=gemma4:31b
+OLLAMA_API_KEY=your_ollama_cloud_api_key_here
 ```
 
 ---
