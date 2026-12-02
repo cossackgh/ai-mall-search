@@ -1,6 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import HeroSection from "@/components/sections/HeroSection";
+import SeasonalHero from "@/components/sections/SeasonalHero";
 import InfoSection from "@/components/sections/InfoSection";
 import ShopsSection from "@/components/sections/ShopsSection";
 import FoodSection from "@/components/sections/FoodSection";
@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white">
       <Header />
-      <HeroSection />
+      <SeasonalHero />
       <InfoSection />
       <ShopsSection />
       <FoodSection />

@@ -2,9 +2,19 @@
 
 import SearchBar from "@/components/chat/SearchBar";
 
-export default function HeroSection() {
+export default function HeroSection({ festive = false }: { festive?: boolean }) {
   return (
-    <section className="relative min-h-screen gradient-primary flex items-center justify-center overflow-hidden">
+    <section className={`relative min-h-screen gradient-primary flex items-center justify-center overflow-hidden ${festive ? "holiday-hero" : ""}`}>
+      {festive && (
+        <div className="holiday-decor" aria-hidden="true">
+          <div className="holiday-lights">
+            {Array.from({ length: 15 }, (_, index) => <i key={index} />)}
+          </div>
+          <div className="holiday-snow" />
+          <div className="holiday-ornament holiday-ornament-left" />
+          <div className="holiday-ornament holiday-ornament-right" />
+        </div>
+      )}
       {/* Decorative orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/30 rounded-full blur-3xl animate-pulse" />
@@ -28,6 +38,7 @@ export default function HeroSection() {
         </div>
 
         {/* Heading */}
+        {festive && <p className="holiday-eyebrow">Встречаем 2027 вместе</p>}
         <h1 className="text-5xl sm:text-7xl font-black text-white mb-4 leading-tight">
           ТРЦ
           <br />
@@ -35,7 +46,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="text-xl sm:text-2xl text-white/70 mb-4 font-light">
-          Всё, что нужно — в одной галактике
+          {festive ? "Пусть сбывается самое тёплое" : "Всё, что нужно — в одной галактике"}
         </p>
         <p className="text-white/50 mb-12 text-base">
           4 этажа · 100+ магазинов · Кинотеатр IMAX · Боулинг · Фуд-корт
@@ -47,7 +58,7 @@ export default function HeroSection() {
             { value: "100+", label: "Магазинов" },
             { value: "8", label: "Кино-залов" },
             { value: "1800", label: "Парковочных мест" },
-            { value: "до 50%", label: "Скидки в марте" },
+            ...(!festive ? [{ value: "до 50%", label: "Скидки в марте" }] : []),
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl font-black text-white">{stat.value}</div>
@@ -60,12 +71,13 @@ export default function HeroSection() {
         <div className="w-full max-w-xl mx-auto">
           <SearchBar
             size="lg"
-            placeholder="Найти магазин, ресторан, услугу..."
+            placeholder={festive ? "Найти подарок, магазин, ресторан..." : "Найти магазин, ресторан, услугу..."}
           />
           <p className="text-white/40 text-xs mt-3">
             Нажмите Enter или кнопку — ИИ-ассистент ответит мгновенно
           </p>
         </div>
+        {festive && <a className="holiday-gifts-link" href="#new-year-gifts">Выбрать новогодние подарки</a>}
       </div>
 
       {/* Scroll indicator */}
